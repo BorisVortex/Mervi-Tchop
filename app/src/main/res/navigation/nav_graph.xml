@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <!-- =================== SPLASH =================== -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.vortex.mervitchop.fragments.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+
+        <action
+            android:id="@+id/action_splash_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true"/>
+
+        <action
+            android:id="@+id/action_splash_to_admin"
+            app:destination="@id/adminGraph"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true"/>
+
+        <action
+            android:id="@+id/action_splash_to_client"
+            app:destination="@id/clientGraph"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- =================== AUTH =================== -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.vortex.mervitchop.fragments.LoginFragment"
+        android:label="Connexion"
+        tools:layout="@layout/activity_login">
+
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment"/>
+
+        <action
+            android:id="@+id/action_login_to_admin"
+            app:destination="@id/adminGraph"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
+
+        <action
+            android:id="@+id/action_login_to_client"
+            app:destination="@id/clientGraph"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.vortex.mervitchop.fragments.RegisterFragment"
+        android:label="Inscription"
+        tools:layout="@layout/activity_register">
+
+        <action
+            android:id="@+id/action_register_to_client"
+            app:destination="@id/clientGraph"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
+
+        <action
+            android:id="@+id/action_register_to_admin"
+            app:destination="@id/adminGraph"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- =================== ADMIN GRAPH =================== -->
+    <navigation
+        android:id="@+id/adminGraph"
+        android:label="Admin"
+        app:startDestination="@id/adminDashboardFragment">
+
+        <!-- Dashboard Admin -->
+        <fragment
+            android:id="@+id/adminDashboardFragment"
+            android:name="com.vortex.mervitchop.fragments.admin.AdminDashboardFragment"
+            android:label="Dashboard"
+            tools:layout="@layout/fragment_admin_dashboard">
+
+            <action
+                android:id="@+id/action_dashboard_to_manage_orders"
+                app:destination="@id/manageOrdersFragment"/>
+        </fragment>
+
+        <!-- Menu Admin -->
+        <fragment
+            android:id="@+id/adminMenuFragment"
+            android:name="com.vortex.mervitchop.fragments.admin.AdminMenuFragment"
+            android:label="Gérer le menu"
+            tools:layout="@layout/fragment_admin_menu">
+
+            <action
+                android:id="@+id/action_menu_to_add_dish"
+                app:destination="@id/addEditDishFragment"/>
+
+            <action
+                android:id="@+id/action_menu_to_edit_dish"
+                app:destination="@id/addEditDishFragment">
+                <argument
+                    android:name="dishId"
+                    app:argType="string"
+                    android:defaultValue=""/>
+                <argument
+                    android:name="isEdit"
+                    app:argType="boolean"
+                    android:defaultValue="false"/>
+            </action>
+
+            <action
+                android:id="@+id/action_menu_to_categories"
+                app:destination="@id/manageCategoriesFragment"/>
+        </fragment>
+
+        <!-- Commandes Admin -->
+        <fragment
+            android:id="@+id/adminOrdersFragment"
+            android:name="com.vortex.mervitchop.fragments.admin.AdminOrdersFragment"
+            android:label="Commandes"
+            tools:layout="@layout/fragment_admin_orders">
+        </fragment>
+
+        <!-- Ajouter / Modifier plat -->
+        <fragment
+            android:id="@+id/addEditDishFragment"
+            android:name="com.vortex.mervitchop.fragments.admin.AddEditDishFragment"
+            android:label="Plat"
+            tools:layout="@layout/activity_add_edit_dish">
+
+            <argument
+                android:name="dishId"
+                app:argType="string"
+                android:defaultValue=""/>
+            <argument
+                android:name="isEdit"
+                app:argType="boolean"
+                android:defaultValue="false"/>
+        </fragment>
+
+        <!-- Gérer Catégories -->
+        <fragment
+            android:id="@+id/manageCategoriesFragment"
+            android:name="com.vortex.mervitchop.fragments.admin.ManageCategoriesFragment"
+            android:label="Catégories"
+            tools:layout="@layout/activity_manage_categories">
+        </fragment>
+
+        <!-- Gérer Commandes (vue complète) -->
+        <fragment
+            android:id="@+id/manageOrdersFragment"
+            android:name="com.vortex.mervitchop.fragments.admin.ManageOrdersFragment"
+            android:label="Toutes les commandes"
+            tools:layout="@layout/activity_manage_orders">
+        </fragment>
+
+        <!-- Profil Admin -->
+        <fragment
+            android:id="@+id/adminProfileFragment"
+            android:name="com.vortex.mervitchop.fragments.admin.AdminProfileFragment"
+            android:label="Mon profil"
+            tools:layout="@layout/activity_admin_profile">
+        </fragment>
+
+        <!-- Action logout vers login -->
+        <action
+            android:id="@+id/action_admin_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/adminGraph"
+            app:popUpToInclusive="true"/>
+    </navigation>
+
+    <!-- =================== CLIENT GRAPH =================== -->
+    <navigation
+        android:id="@+id/clientGraph"
+        android:label="Client"
+        app:startDestination="@id/homeFragment">
+
+        <!-- Accueil Client -->
+        <fragment
+            android:id="@+id/homeFragment"
+            android:name="com.vortex.mervitchop.fragments.client.HomeFragment"
+            android:label="Accueil"
+            tools:layout="@layout/fragment_home">
+
+            <action
+                android:id="@+id/action_home_to_menu_detail"
+                app:destination="@id/menuDetailFragment">
+                <argument
+                    android:name="dishId"
+                    app:argType="string"/>
+            </action>
+
+            <action
+                android:id="@+id/action_home_to_menu"
+                app:destination="@id/menuFragment">
+                <argument
+                    android:name="categoryId"
+                    app:argType="string"
+                    android:defaultValue=""/>
+            </action>
+        </fragment>
+
+        <!-- Menu Client -->
+        <fragment
+            android:id="@+id/menuFragment"
+            android:name="com.vortex.mervitchop.fragments.client.MenuFragment"
+            android:label="Menu"
+            tools:layout="@layout/fragment_menu">
+
+            <argument
+                android:name="categoryId"
+                app:argType="string"
+                android:defaultValue=""/>
+
+            <action
+                android:id="@+id/action_menu_to_detail"
+                app:destination="@id/menuDetailFragment">
+                <argument
+                    android:name="dishId"
+                    app:argType="string"/>
+            </action>
+        </fragment>
+
+        <!-- Profil Client -->
+        <fragment
+            android:id="@+id/profileFragment"
+            android:name="com.vortex.mervitchop.fragments.client.ProfileFragment"
+            android:label="Profil"
+            tools:layout="@layout/fragment_profile">
+
+            <action
+                android:id="@+id/action_profile_to_order_history"
+                app:destination="@id/orderHistoryFragment"/>
+        </fragment>
+
+        <!-- Détail Plat -->
+        <fragment
+            android:id="@+id/menuDetailFragment"
+            android:name="com.vortex.mervitchop.fragments.client.MenuDetailFragment"
+            android:label="Détail du plat"
+            tools:layout="@layout/activity_menu_detail">
+
+            <argument
+                android:name="dishId"
+                app:argType="string"/>
+
+            <action
+                android:id="@+id/action_detail_to_cart"
+                app:destination="@id/cartFragment"/>
+        </fragment>
+
+        <!-- Panier -->
+        <fragment
+            android:id="@+id/cartFragment"
+            android:name="com.vortex.mervitchop.fragments.client.CartFragment"
+            android:label="Panier"
+            tools:layout="@layout/activity_cart">
+
+            <action
+                android:id="@+id/action_cart_to_tracking"
+                app:destination="@id/orderTrackingFragment">
+                <argument
+                    android:name="orderId"
+                    app:argType="string"/>
+            </action>
+        </fragment>
+
+        <!-- Historique Commandes -->
+        <fragment
+            android:id="@+id/orderHistoryFragment"
+            android:name="com.vortex.mervitchop.fragments.client.OrderHistoryFragment"
+            android:label="Mes commandes"
+            tools:layout="@layout/activity_order_history">
+
+            <action
+                android:id="@+id/action_history_to_tracking"
+                app:destination="@id/orderTrackingFragment">
+                <argument
+                    android:name="orderId"
+                    app:argType="string"/>
+            </action>
+        </fragment>
+
+        <!-- Suivi Commande -->
+        <fragment
+            android:id="@+id/orderTrackingFragment"
+            android:name="com.vortex.mervitchop.fragments.client.OrderTrackingFragment"
+            android:label="Suivi"
+            tools:layout="@layout/activity_order_tracking">
+
+            <argument
+                android:name="orderId"
+                app:argType="string"/>
+        </fragment>
+
+        <!-- Logout -->
+        <action
+            android:id="@+id/action_client_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/clientGraph"
+            app:popUpToInclusive="true"/>
+    </navigation>
+
+</navigation>

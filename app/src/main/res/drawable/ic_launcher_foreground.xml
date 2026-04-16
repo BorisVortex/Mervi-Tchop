@@ -1,0 +1,33 @@
+<!-- Même design que ic_logo mais adapté adaptive icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+
+    <!-- Assiette blanche centrée -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 A26,26 0,1,1 54,80 A26,26 0,0,1 54,28 Z"/>
+
+    <!-- Cercle intérieur -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FF6F00"
+        android:strokeWidth="2"
+        android:pathData="M54,34 A20,20 0,1,1 54,74 A20,20 0,0,1 54,34 Z"/>
+
+    <!-- Fourchette -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FF6F00"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M39,28 L39,44 M36,28 L36,37 C36,40 39,41 39,41 M39,41 L39,56"/>
+
+    <!-- Couteau -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FF6F00"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M69,28 C69,28 72,31 72,36 L69,36 L69,56"/>
+</vector>

@@ -1,0 +1,33 @@
+<!-- Version simplifiée du logo — assiette avec couverts -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+
+    <!-- Assiette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,8 A10,10 0,1,1 18,28 A10,10 0,0,1 18,8 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,10 A8,8 0,1,1 18,26 A8,8 0,0,1 18,10 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FF6F00" />
+
+    <!-- Fourchette -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M13,12 L13,16 M11,12 L11,14 C11,15.5 13,16 13,16 M13,16 L13,24"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FF6F00"
+        android:strokeLineCap="round" />
+
+    <!-- Couteau -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M23,12 C23,12 25,13.5 25,16 L23,16 L23,24"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FF6F00"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".MerviTchopApp"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_logo"
+        android:label="Mervi-Tchop"
+        android:theme="@style/Theme.MerviTchop"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true"
+            android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.RegisterActivity"
+            android:exported="false" />
+
+        <!-- Admin Activities -->
+        <activity
+            android:name=".activities.admin.AdminMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.admin.ManageCategoriesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.admin.AddEditDishActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.admin.ManageOrdersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.admin.AdminProfileActivity"
+            android:exported="false" />
+
+        <!-- Client Activities -->
+        <activity
+            android:name=".activities.client.ClientMainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.client.CartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.client.OrderHistoryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.client.OrderTrackingActivity"
+            android:exported="false" />
+
+        <!-- FCM Service -->
+        <service
+            android:name=".services.MerviFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

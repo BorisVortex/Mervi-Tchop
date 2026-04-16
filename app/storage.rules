@@ -1,0 +1,34 @@
+rules_version = '2';
+service firebase.storage {
+    match /b/{bucket}/o {
+
+        function isAuthenticated() {
+            return request.auth != null;
+        }
+
+        function isAdmin() {
+            return isAuthenticated() &&
+                    firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+        }
+
+        // Images des plats
+        match /dishes/{imageFile} {
+            allow read: if isAuthenticated();
+            allow write: if isAdmin() && request.resource.size < 5 * 1024 * 1024
+                && request.resource.contentType.matches('image/.*');
+        }
+
+        // Images des catégories
+        match /categories/{imageFile} {
+            allow read: if isAuthenticated();
+            allow write: if isAdmin() && request.resource.size < 2 * 1024 * 1024;
+        }
+
+        // Photos de profil
+        match /users/{userId}/{imageFile} {
+            allow read: if isAuthenticated();
+            allow write: if isAuthenticated() && request.auth.uid == userId
+                && request.resource.size < 2 * 1024 * 1024;
+        }
+    }
+}

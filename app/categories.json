@@ -1,0 +1,39 @@
+// Document 1
+{
+  "name": "Entrées",
+  "description": "Nos délicieuses entrées",
+  "imageUrl": "",
+  "isActive": true,
+  "order": 1,
+  "createdAt": "2024-01-01T00:00:00Z"
+}
+
+// Document 2
+{
+  "name": "Plats principaux",
+  "description": "Nos plats signature",
+  "imageUrl": "",
+  "isActive": true,
+  "order": 2,
+  "createdAt": "2024-01-01T00:00:00Z"
+}
+
+// Document 3
+{
+  "name": "Boissons",
+  "description": "Fraîches et naturelles",
+  "imageUrl": "",
+  "isActive": true,
+  "order": 3,
+  "createdAt": "2024-01-01T00:00:00Z"
+}
+
+// Document 4
+{
+  "name": "Desserts",
+  "description": "Douceurs maison",
+  "imageUrl": "",
+  "isActive": true,
+  "order": 4,
+  "createdAt": "2024-01-01T00:00:00Z"
+}

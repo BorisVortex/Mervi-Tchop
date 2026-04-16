@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Couleurs principales -->
+    <color name="primary">#FF6F00</color>
+    <color name="primary_dark">#E65100</color>
+    <color name="primary_light">#FFE0B2</color>
+    <color name="accent">#FF8F00</color>
+
+    <!-- Couleurs de surface -->
+    <color name="background">#FAFAFA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F5F5F5</color>
+
+    <!-- Texte -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+
+    <!-- Statuts commandes -->
+    <color name="status_pending">#FFA000</color>
+    <color name="status_confirmed">#1976D2</color>
+    <color name="status_preparing">#7B1FA2</color>
+    <color name="status_ready">#388E3C</color>
+    <color name="status_delivered">#2E7D32</color>
+    <color name="status_cancelled">#D32F2F</color>
+
+    <!-- Utilitaires -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="divider">#E0E0E0</color>
+    <color name="error">#D32F2F</color>
+    <color name="success">#388E3C</color>
+</resources>

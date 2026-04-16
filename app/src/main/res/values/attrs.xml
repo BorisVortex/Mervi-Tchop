@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Attributs personnalisés pour les vues custom -->
+    <declare-styleable name="StatusBadge">
+        <attr name="badgeText" format="string"/>
+        <attr name="badgeColor" format="color"/>
+        <attr name="badgeTextColor" format="color"/>
+    </declare-styleable>
+
+    <declare-styleable name="DishCardView">
+        <attr name="isAvailable" format="boolean"/>
+        <attr name="isPopular" format="boolean"/>
+    </declare-styleable>
+
+    <declare-styleable name="StepIndicator">
+        <attr name="totalSteps" format="integer"/>
+        <attr name="currentStep" format="integer"/>
+        <attr name="activeColor" format="color"/>
+        <attr name="inactiveColor" format="color"/>
+    </declare-styleable>
+</resources>

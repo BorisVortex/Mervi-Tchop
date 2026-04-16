@@ -1,0 +1,50 @@
+// Plat 1
+{
+  "name": "Ndolé Camerounais",
+  "description": "Plat traditionnel aux feuilles de ndolé, crevettes et cacahuètes",
+  "price": 3500,
+  "categoryId": "[ID_PLATS_PRINCIPAUX]",
+  "categoryName": "Plats principaux",
+  "imageUrl": "",
+  "isAvailable": true,
+  "isPopular": true,
+  "preparationTime": "25 min",
+  "calories": 520,
+  "rating": 4.8,
+  "ratingCount": 47,
+  "createdAt": "2024-01-01T00:00:00Z"
+}
+
+// Plat 2
+{
+  "name": "Poulet DG",
+  "description": "Poulet sauté aux plantains et légumes",
+  "price": 4500,
+  "categoryId": "[ID_PLATS_PRINCIPAUX]",
+  "categoryName": "Plats principaux",
+  "imageUrl": "",
+  "isAvailable": true,
+  "isPopular": true,
+  "preparationTime": "30 min",
+  "calories": 680,
+  "rating": 4.9,
+  "ratingCount": 83,
+  "createdAt": "2024-01-01T00:00:00Z"
+}
+
+// Plat 3
+{
+  "name": "Jus de Bissap",
+  "description": "Jus d'hibiscus frais, légèrement sucré",
+  "price": 800,
+  "categoryId": "[ID_BOISSONS]",
+  "categoryName": "Boissons",
+  "imageUrl": "",
+  "isAvailable": true,
+  "isPopular": true,
+  "preparationTime": "5 min",
+  "calories": 65,
+  "rating": 4.7,
+  "ratingCount": 120,
+  "createdAt": "2024-01-01T00:00:00Z"
+}

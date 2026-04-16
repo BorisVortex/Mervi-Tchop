@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+    match /databases/{database}/documents {
+
+        // Fonctions utilitaires
+        function isAuthenticated() {
+            return request.auth != null;
+        }
+
+        function isAdmin() {
+            return isAuthenticated() &&
+                    get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+        }
+
+        function isOwner(userId) {
+            return isAuthenticated() && request.auth.uid == userId;
+        }
+
+        // Collection Users
+        match /users/{userId} {
+            allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+            allow create: if isAuthenticated() && isOwner(userId);
+            allow update: if isAuthenticated() && (isOwner(userId) || isAdmin());
+            allow delete: if isAdmin();
+        }
+
+        // Collection Categories
+        match /categories/{categoryId} {
+            allow read: if isAuthenticated();
+            allow write: if isAdmin();
+        }
+
+        // Collection Dishes
+        match /dishes/{dishId} {
+            allow read: if isAuthenticated();
+            allow write: if isAdmin();
+        }
+
+        // Collection Orders
+        match /orders/{orderId} {
+            allow read: if isAuthenticated() &&
+                    (isAdmin() || resource.data.userId == request.auth.uid);
+            allow create: if isAuthenticated();
+            allow update: if isAdmin() ||
+                    (isOwner(resource.data.userId) && request.resource.data.status == 'cancelled');
+            allow delete: if isAdmin();
+        }
+    }
+}

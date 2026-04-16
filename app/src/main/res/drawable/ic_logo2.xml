@@ -1,0 +1,40 @@
+<!-- res/drawable/ic_logo.xml — Logo principal app -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Fond circulaire orange -->
+    <path
+        android:fillColor="#FF6F00"
+        android:pathData="M54,0 A54,54 0,1,1 54,108 A54,54 0,0,1 54,0 Z" />
+
+    <!-- Assiette blanche -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24 A30,30 0,1,1 54,84 A30,30 0,0,1 54,24 Z" />
+
+    <!-- Cercle intérieur assiette -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,30 A24,24 0,1,1 54,78 A24,24 0,0,1 54,30 Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FF6F00" />
+
+    <!-- Fourchette gauche -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M40,30 L40,45 M37,30 L37,38 C37,41 40,42 40,42 M40,42 L40,56"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FF6F00"
+        android:strokeLineCap="round" />
+
+    <!-- Couteau droit -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M68,30 C68,30 71,33 71,38 L68,38 L68,56"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FF6F00"
+        android:strokeLineCap="round" />
+</vector>
